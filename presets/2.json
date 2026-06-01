@@ -1,0 +1,18 @@
+{
+  "id": 2,
+  "name": "Glitch Storm",
+  "description": "Short loop, tight bright reverb, dense 16th-note staccato",
+  "params": {
+    "hap_freeze": 0,
+    "hap_loop_len_s": 2,
+    "hap_reverb_size": 0.5,
+    "hap_reverb_damp": 0.7,
+    "hap_reverb_wet": 0.6,
+    "hap_subdiv": 6,
+    "hap_snip_hold_ms": 40,
+    "hap_stac_run": 1,
+    "hap_left_mix": 0.6,
+    "hap_right_mix": 0.9,
+    "hap_master": 0.75
+  }
+}

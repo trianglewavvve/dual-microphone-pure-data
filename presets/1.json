@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "name": "Ambient Wash",
+  "description": "Long loop with lush reverb, slow quarter-note staccato",
+  "params": {
+    "hap_freeze": 0,
+    "hap_loop_len_s": 8,
+    "hap_reverb_size": 0.85,
+    "hap_reverb_damp": 0.3,
+    "hap_reverb_wet": 0.9,
+    "hap_subdiv": 24,
+    "hap_snip_hold_ms": 200,
+    "hap_stac_run": 0,
+    "hap_left_mix": 0.8,
+    "hap_right_mix": 0.6,
+    "hap_master": 0.8
+  }
+}
