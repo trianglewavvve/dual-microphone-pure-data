@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hammer Dulcimer — Harmonic Nodes, Mic Placement & Tuning Maps</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sidebar-w: 230px;
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --sidebar-bg: #111111;
+    --sidebar-text: #c8c4bc;
+    --sidebar-active: #ffffff;
+    --sidebar-accent: #d4a84b;
+    --text: #1c1c1c;
+    --text-muted: #6b6660;
+    --accent-green: #2c6e49;
+    --accent-green-bg: #eaf4ee;
+    --accent-blue: #1d4e89;
+    --accent-blue-bg: #eaf0f9;
+    --accent-amber: #7c4f1e;
+    --accent-amber-bg: #fdf3e7;
+    --border: #e0dbd3;
+    --rule: #d5cfc7;
+    --font: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* LAYOUT */
+  .layout { display: flex; }
+
+  /* SIDEBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    overflow-y: auto;
+    padding: 28px 0 40px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+  }
+
+  .nav-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sidebar-accent);
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 16px;
+  }
+
+  .nav-title small {
+    display: block;
+    font-size: 10px;
+    opacity: .5;
+    font-weight: 400;
+    letter-spacing: .06em;
+    margin-top: 3px;
+  }
+
+  nav a {
+    display: block;
+    padding: 7px 20px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+    border-left: 2px solid transparent;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+
+  nav a:hover { color: var(--sidebar-active); background: rgba(255,255,255,.05); }
+  nav a.active { color: var(--sidebar-active); border-left-color: var(--sidebar-accent); background: rgba(255,255,255,.07); }
+
+  .nav-num { font-size: 10px; opacity: .5; margin-right: 4px; }
+  .nav-divider { height: 1px; background: #2a2a2a; margin: 14px 20px; }
+
+  /* MAIN */
+  main {
+    margin-left: var(--sidebar-w);
+    max-width: 860px;
+    width: 100%;
+    padding: 60px 52px 120px;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    margin-bottom: 52px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .page-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    letter-spacing: -.01em;
+  }
+
+  .page-header .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+  .badge-dark { background: var(--sidebar-bg); color: var(--sidebar-accent); }
+  .badge-green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .badge-blue { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .badge-date { background: #eeeae3; color: var(--text-muted); }
+
+  /* SECTIONS */
+  section { margin-bottom: 72px; scroll-margin-top: 32px; }
+
+  section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: -.01em;
+  }
+
+  .section-num {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-right: 8px;
+  }
+
+  section p { margin: 14px 0; color: var(--text); max-width: 680px; }
+  section h3 { font-size: 14px; font-weight: 700; margin: 28px 0 8px; letter-spacing: .01em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .callout-green { background: var(--accent-green-bg); border-left: 3px solid var(--accent-green); }
+  .callout-blue  { background: var(--accent-blue-bg);  border-left: 3px solid var(--accent-blue); }
+  .callout-amber { background: var(--accent-amber-bg); border-left: 3px solid var(--accent-amber); }
+
+  .callout strong { font-weight: 700; }
+  .callout p { max-width: none; margin: 6px 0 0; color: inherit; font-size: 14px; }
+
+  /* SVG CONTAINERS */
+  .svg-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 24px 0;
+    overflow-x: auto;
+  }
+
+  .svg-wrap figcaption {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  /* HARMONIC NODE CONTROLS */
+  .harmonic-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .harm-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: var(--font);
+    color: var(--text-muted);
+    transition: all .15s;
+  }
+
+  .harm-btn:hover { border-color: #888; color: var(--text); }
+  .harm-btn.active { background: var(--sidebar-bg); color: var(--sidebar-accent); border-color: var(--sidebar-bg); }
+
+  /* TABLES */
+  .tbl-wrap { overflow-x: auto; margin: 20px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  th {
+    background: #f0ede7;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #f0ede7;
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #faf9f6; }
+
+  .td-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .td-bass-l { background: #fdf0e0; }
+  .td-bass-r { background: #e8f4e8; }
+  .td-treble { background: #e8eef8; }
+  .td-alt    { background: #f4edf8; }
+
+  .col-header-bass-l { background: #f5e0c0 !important; }
+  .col-header-bass-r { background: #c8e6c8 !important; }
+  .col-header-treble { background: #c8d8f0 !important; }
+
+  /* HARMONIC TABLE */
+  .harm-row-2 td { background: #fff8e1; }
+  .harm-row-3 td { background: #e8f5e9; }
+  .harm-row-4 td { background: #e3f2fd; }
+  .harm-row-5 td { background: #fce4ec; }
+  .harm-row-6 td { background: #f3e5f5; }
+  .harm-row-7 td { background: #e0f7fa; }
+
+  /* TUNING GRID */
+  .tuning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .tuning-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .tuning-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tuning-card .range-pill {
+    display: inline-block;
+    background: var(--accent-green-bg);
+    color: var(--accent-green);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+    letter-spacing: .04em;
+  }
+
+  /* MIC PLACEMENT DIAGRAM */
+  .mic-zone {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  .mic-left  { background: #e74c3c; }
+  .mic-right { background: #3498db; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ALT TUNINGS */
+  .alt-tuning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .alt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .alt-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .alt-card .alt-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .alt-card .interval-row {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0ede7;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .alt-card .interval-row:last-child { border-bottom: none; }
+
+  .alt-card .interval-label { color: var(--text-muted); }
+  .alt-card .interval-val   { color: var(--accent-blue); font-weight: 600; }
+
+  /* CODE / MONO */
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: #f0ede7;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    main { margin-left: 0; padding: 32px 20px 80px; }
+    .tuning-grid { grid-template-columns: 1fr; }
+    .alt-tuning-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR NAV -->
+<nav>
+  <div class="nav-title">
+    Hammer Dulcimer
+    <small>Harmonics · Mic Placement · Tunings</small>
+  </div>
+  <a href="#anatomy"><span class="nav-num">1</span>Anatomy & String Layout</a>
+  <a href="#nodes"><span class="nav-num">2</span>Harmonic Nodes</a>
+  <a href="#mic-placement"><span class="nav-num">3</span>Mic Placement</a>
+  <div class="nav-divider"></div>
+  <a href="#tuning-12"><span class="nav-num">4</span>12/11 Tuning Map</a>
+  <a href="#tuning-14"><span class="nav-num">5</span>14/13 Tuning Map</a>
+  <a href="#tuning-15"><span class="nav-num">6</span>15/14 Tuning Map</a>
+  <a href="#tuning-16"><span class="nav-num">7</span>16/15 Tuning Map</a>
+  <div class="nav-divider"></div>
+  <a href="#alt-tunings"><span class="nav-num">8</span>Alternative Tunings</a>
+  <a href="#pd-notes"><span class="nav-num">9</span>Pure Data Notes</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+<div class="page-header">
+  <h1>Hammer Dulcimer<br>Harmonic Nodes, Mic Placement & Tuning Maps</h1>
+  <p class="subtitle">Reference for dual-microphone Pure Data instrument — covers string harmonics, optimal capture zones, and standard/alternative tunings for 12/11 through 16/15 instruments.</p>
+  <div class="badge-row">
+    <span class="badge badge-dark">dual-microphone-pure-data</span>
+    <span class="badge badge-green">Acoustic Reference</span>
+    <span class="badge badge-blue">Plugdata / Pd</span>
+    <span class="badge badge-date">June 2026</span>
+  </div>
+</div>
+
+<!-- 1. ANATOMY -->
+<section id="anatomy">
+  <h2><span class="section-num">1</span>Anatomy & String Layout</h2>
+
+  <p>The hammered dulcimer is a trapezoidal chordophone with courses of strings (typically doubled) stretched between lateral pin rails. Two internal bridges — the <strong>treble bridge</strong> and <strong>bass bridge</strong> — divide the playing surface into distinct zones. The bridge placement ratio is the instrument's most important acoustic property: the bass bridge divides strings at approximately a <strong>2:3 length ratio</strong>, producing a perfect fifth between its two sides.</p>
+
+  <div class="svg-wrap">
+    <figure>
+      <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#6b6660"/>
+          </marker>
+        </defs>
+
+        <!-- Soundboard body (trapezoid: wider on left/bass side) -->
+        <polygon points="40,40 720,70 720,280 40,310" fill="#f5e6c8" stroke="#8b6914" stroke-width="2.5"/>
+
+        <!-- Pin rails -->
+        <rect x="30" y="38" width="18" height="274" fill="#a07830" rx="4" opacity=".85"/>
+        <rect x="712" y="68" width="18" height="214" fill="#a07830" rx="4" opacity=".85"/>
+
+        <!-- Treble bridge (right of center, ~62% from left) -->
+        <rect x="490" y="72" width="10" height="205" fill="#7a5020" rx="3"/>
+        <text x="495" y="62" text-anchor="middle" font-size="11" fill="#7a5020" font-family="system-ui" font-weight="700">Treble</text>
+        <text x="495" y="74" text-anchor="middle" font-size="10" fill="#7a5020" font-family="system-ui">Bridge</text>
+
+        <!-- Bass bridge (left of center, ~38% from left) -->
+        <rect x="310" y="42" width="10" height="257" fill="#7a5020" rx="3"/>
+        <text x="315" y="32" text-anchor="middle" font-size="11" fill="#7a5020" font-family="system-ui" font-weight="700">Bass</text>
+        <text x="315" y="44" text-anchor="middle" font-size="10" fill="#7a5020" font-family="system-ui">Bridge</text>
+
+        <!-- Zone labels -->
+        <!-- Zone A: left of bass bridge -->
+        <text x="178" y="185" text-anchor="middle" font-size="12" fill="#7a5020" font-family="system-ui" font-weight="600" opacity=".7">Bass Left</text>
+        <text x="178" y="200" text-anchor="middle" font-size="10" fill="#7a5020" font-family="system-ui" opacity=".6">(lower pitch)</text>
+
+        <!-- Zone B: between bridges -->
+        <text x="400" y="185" text-anchor="middle" font-size="12" fill="#2c6e49" font-family="system-ui" font-weight="600" opacity=".8">Bass Right</text>
+        <text x="400" y="200" text-anchor="middle" font-size="10" fill="#2c6e49" font-family="system-ui" opacity=".7">(5th above left)</text>
+
+        <!-- Zone C: right of treble bridge -->
+        <text x="610" y="175" text-anchor="middle" font-size="12" fill="#1d4e89" font-family="system-ui" font-weight="600" opacity=".8">Treble</text>
+        <text x="610" y="190" text-anchor="middle" font-size="10" fill="#1d4e89" font-family="system-ui" opacity=".7">(high register)</text>
+
+        <!-- Representative strings (5 courses shown) -->
+        <!-- String 1 (lowest bass course) -->
+        <line x1="48" y1="80" x2="712" y2="88" stroke="#b8860b" stroke-width="1.3" opacity=".55"/>
+        <line x1="48" y1="84" x2="712" y2="92" stroke="#b8860b" stroke-width="1.1" opacity=".45"/>
+        <!-- String 2 -->
+        <line x1="48" y1="118" x2="712" y2="122" stroke="#b8860b" stroke-width="1.2" opacity=".5"/>
+        <line x1="48" y1="122" x2="712" y2="126" stroke="#b8860b" stroke-width="1.0" opacity=".4"/>
+        <!-- String 3 (mid) -->
+        <line x1="48" y1="175" x2="712" y2="175" stroke="#b8860b" stroke-width="1.1" opacity=".5"/>
+        <line x1="48" y1="179" x2="712" y2="179" stroke="#b8860b" stroke-width="0.9" opacity=".4"/>
+        <!-- String 4 -->
+        <line x1="48" y1="232" x2="712" y2="228" stroke="#b8860b" stroke-width="1.0" opacity=".5"/>
+        <line x1="48" y1="236" x2="712" y2="232" stroke="#b8860b" stroke-width="0.9" opacity=".4"/>
+        <!-- String 5 (highest treble course shown) -->
+        <line x1="48" y1="280" x2="712" y2="260" stroke="#b8860b" stroke-width="0.9" opacity=".45"/>
+        <line x1="48" y1="284" x2="712" y2="264" stroke="#b8860b" stroke-width="0.8" opacity=".35"/>
+
+        <!-- Dashed lines between strings to suggest more courses -->
+        <text x="178" y="145" text-anchor="middle" font-size="18" fill="#b8860b" opacity=".35">· · ·</text>
+        <text x="178" y="255" text-anchor="middle" font-size="18" fill="#b8860b" opacity=".35">· · ·</text>
+
+        <!-- 2:3 ratio annotation on bass bridge -->
+        <!-- Left span: from left rail to bass bridge -->
+        <line x1="48" y1="330" x2="310" y2="330" stroke="#6b6660" stroke-width="1" marker-end="url(#arr)" marker-start="url(#arr)" stroke-dasharray="3,2"/>
+        <text x="178" y="343" text-anchor="middle" font-size="11" fill="#6b6660" font-family="system-ui">⅔ L (lower 5th)</text>
+
+        <!-- Right span: from bass bridge to right rail -->
+        <line x1="320" y1="330" x2="712" y2="330" stroke="#6b6660" stroke-width="1" marker-end="url(#arr)" marker-start="url(#arr)" stroke-dasharray="3,2"/>
+        <text x="515" y="343" text-anchor="middle" font-size="11" fill="#6b6660" font-family="system-ui">⅓ L (upper 5th)</text>
+
+        <!-- Treble bridge annotation -->
+        <line x1="500" y1="305" x2="500" y2="318" stroke="#6b6660" stroke-width="1"/>
+        <text x="500" y="328" text-anchor="middle" font-size="10" fill="#6b6660" font-family="system-ui">~62% from left</text>
+
+        <!-- Hammer strike zone shading (between bridges) -->
+        <rect x="322" y="45" width="166" height="252" fill="#2c6e49" opacity=".04"/>
+        <!-- Hammer strike zone shading (right of treble) -->
+        <rect x="502" y="72" width="208" height="205" fill="#1d4e89" opacity=".04"/>
+        <!-- Hammer strike zone shading (left of bass) -->
+        <rect x="48" y="42" width="260" height="266" fill="#7a5020" opacity=".04"/>
+
+        <!-- Soundholes (decorative) -->
+        <ellipse cx="185" cy="175" rx="22" ry="18" fill="none" stroke="#8b6914" stroke-width="1.5" opacity=".4"/>
+        <ellipse cx="590" cy="175" rx="18" ry="14" fill="none" stroke="#8b6914" stroke-width="1.5" opacity=".4"/>
+      </svg>
+      <figcaption>Schematic top view. The bass bridge (left of center) creates two playing zones from the same strings. Treble courses span only from the treble bridge rightward. String courses run parallel to the short axis; pitch ascends toward the player (front rail).</figcaption>
+    </figure>
+  </div>
+
+  <h3>Bridge Ratio & the Built-in Perfect Fifth</h3>
+  <p>The bass bridge sits at roughly 2/3 of the string length from the left rail. The segment to the left of the bridge is 2/3 the full length; the segment to the right is 1/3. Because frequency is inversely proportional to length, the right segment vibrates at exactly 3/2 the frequency of the left — a <strong>just perfect fifth</strong> (702 cents, ratio 3:2). This means every bass course produces two notes a fifth apart, accessible by striking on opposite sides of the bridge.</p>
+
+  <div class="callout callout-amber">
+    <strong>String length and frequency:</strong>
+    <p>f ∝ 1/L — halving a string doubles frequency (octave). A 2:3 length ratio gives a 3:2 frequency ratio (perfect fifth). The bass bridge therefore encodes the most consonant harmonic interval directly into the instrument's geometry.</p>
+  </div>
+</section>
+
+<!-- 2. HARMONIC NODES -->
+<section id="nodes">
+  <h2><span class="section-num">2</span>Harmonic Nodes on the String</h2>
+
+  <p>A vibrating string supports a harmonic series. Each harmonic has <strong>nodes</strong> (zero displacement) and <strong>antinodes</strong> (maximum displacement). A microphone positioned at a node of the Nth harmonic receives no energy from that harmonic. A mic at an antinode captures maximum energy. Understanding these positions allows precise spectral shaping through placement.</p>
+
+  <h3>Interactive Node Visualizer</h3>
+  <p>Select a harmonic below to highlight its nodes (red dots) and antinodes (green dots) on the string. Node positions are given as fractions of the string length from the left termination.</p>
+
+  <div class="harmonic-controls" id="harmonic-controls">
+    <button class="harm-btn active" data-n="2">2nd (Octave)</button>
+    <button class="harm-btn" data-n="3">3rd (P5 + oct)</button>
+    <button class="harm-btn" data-n="4">4th (2 oct)</button>
+    <button class="harm-btn" data-n="5">5th (M3 + 2 oct)</button>
+    <button class="harm-btn" data-n="6">6th</button>
+    <button class="harm-btn" data-n="7">7th (harm. 7th)</button>
+    <button class="harm-btn" data-n="8">8th (3 oct)</button>
+  </div>
+
+  <div class="svg-wrap">
+    <figure>
+      <svg id="node-svg" viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;display:block;">
+        <!-- String baseline -->
+        <line x1="40" y1="90" x2="680" y2="90" stroke="#b8860b" stroke-width="3"/>
+
+        <!-- Termination points -->
+        <rect x="28" y="70" width="14" height="40" fill="#7a5020" rx="2"/>
+        <rect x="678" y="70" width="14" height="40" fill="#7a5020" rx="2"/>
+
+        <!-- String waveform will be drawn by JS -->
+        <path id="wave-path" d="" fill="none" stroke="#d4a84b" stroke-width="2" opacity=".6"/>
+
+        <!-- Node/antinode dots drawn by JS -->
+        <g id="node-dots"></g>
+
+        <!-- Labels drawn by JS -->
+        <g id="node-labels"></g>
+
+        <!-- Harmonic info text -->
+        <text id="harm-label" x="360" y="24" text-anchor="middle" font-size="14" font-family="system-ui" font-weight="700" fill="#1c1c1c">2nd Harmonic — Octave (2:1)</text>
+        <text id="harm-interval" x="360" y="42" text-anchor="middle" font-size="12" font-family="system-ui" fill="#6b6660">Node at: 1/2 (midpoint) | Antinodes at: 1/4, 3/4</text>
+
+        <!-- X-axis ticks -->
+        <g id="x-ticks"></g>
+      </svg>
+      <figcaption id="node-caption">2nd harmonic: one node at the midpoint, two antinodes at quarter-points. A mic at the midpoint hears no octave; a mic at ¼ or ¾ of the string captures the octave maximally.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Harmonic Node Reference Table</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Harmonic</th>
+          <th>Interval above fundamental</th>
+          <th>Cents above fundamental</th>
+          <th>Node positions (× string length)</th>
+          <th>Antinode positions (× string length)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="harm-row-2">
+          <td><strong>2nd</strong></td>
+          <td>Octave</td>
+          <td>1200</td>
+          <td class="td-note">½</td>
+          <td class="td-note">¼, ¾</td>
+        </tr>
+        <tr class="harm-row-3">
+          <td><strong>3rd</strong></td>
+          <td>Octave + P5</td>
+          <td>1902</td>
+          <td class="td-note">⅓, ⅔</td>
+          <td class="td-note">⅙, ½, ⅚</td>
+        </tr>
+        <tr class="harm-row-4">
+          <td><strong>4th</strong></td>
+          <td>2 octaves</td>
+          <td>2400</td>
+          <td class="td-note">¼, ½, ¾</td>
+          <td class="td-note">⅛, ⅜, ⅝, ⅞</td>
+        </tr>
+        <tr class="harm-row-5">
+          <td><strong>5th</strong></td>
+          <td>2 oct + M3</td>
+          <td>2786</td>
+          <td class="td-note">⅕, ⅖, ⅗, ⅘</td>
+          <td class="td-note">1/10, 3/10, ½, 7/10, 9/10</td>
+        </tr>
+        <tr class="harm-row-6">
+          <td><strong>6th</strong></td>
+          <td>2 oct + P5</td>
+          <td>3102</td>
+          <td class="td-note">⅙, ⅓, ½, ⅔, ⅚</td>
+          <td class="td-note">1/12, ¼, 5/12, 7/12, ¾, 11/12</td>
+        </tr>
+        <tr class="harm-row-7">
+          <td><strong>7th</strong></td>
+          <td>2 oct + m7 −31¢</td>
+          <td>3369</td>
+          <td class="td-note">1/7, 2/7, 3/7, 4/7, 5/7, 6/7</td>
+          <td class="td-note">1/14, 3/14, 5/14, ½, 9/14, 11/14, 13/14</td>
+        </tr>
+        <tr class="harm-row-8">
+          <td><strong>8th</strong></td>
+          <td>3 octaves</td>
+          <td>3600</td>
+          <td class="td-note">⅛, ¼, ⅜, ½, ⅝, ¾, ⅞</td>
+          <td class="td-note">1/16, 3/16, 5/16, 7/16…</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-blue">
+    <strong>Why the bridge is always bright:</strong>
+    <p>At the bridge termination (x = 0 or x = L), every harmonic has an antinode — the string's displacement envelope peaks there for all modes simultaneously. Placing a contact mic or a close mic near the bridge captures the full harmonic series with equal weight. Moving toward the center progressively attenuates higher harmonics whose nodes land near the mic position.</p>
+  </div>
+
+  <h3>Dulcimer-Specific Node Positions</h3>
+  <p>The bass bridge at ~1/3 length from the right coincides precisely with nodes of the 3rd harmonic (the octave-plus-fifth). This is not a coincidence — the same mathematical relationship that makes the bridge produce a fifth (3:2) also places it at a node of the third partial. A mic in the "bass right" zone hears slightly less of the string's third harmonic from bass strings. It also sits near the 5th harmonic node of a string tuned an octave lower.</p>
+</section>
+
+<!-- 3. MIC PLACEMENT -->
+<section id="mic-placement">
+  <h2><span class="section-num">3</span>Microphone Placement Strategy</h2>
+
+  <p>The dual-mic Pure Data patch assigns distinct roles to the two channels: the <strong>left mic</strong> feeds a long reverb loop (ambient, sustain-rich) and the <strong>right mic</strong> feeds a staccato snippet engine (attack, transient-focused). These roles map naturally onto different acoustic zones of the dulcimer.</p>
+
+  <div class="svg-wrap">
+    <figure>
+      <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;">
+        <!-- Soundboard -->
+        <polygon points="40,30 720,60 720,270 40,295" fill="#f5e6c8" stroke="#8b6914" stroke-width="2"/>
+        <!-- Pin rails -->
+        <rect x="30" y="28" width="16" height="269" fill="#a07830" rx="3" opacity=".85"/>
+        <rect x="712" y="58" width="16" height="214" fill="#a07830" rx="3" opacity=".85"/>
+        <!-- Bridges -->
+        <rect x="490" y="62" width="9" height="197" fill="#7a5020" rx="2"/>
+        <rect x="310" y="32" width="9" height="252" fill="#7a5020" rx="2"/>
+
+        <!-- Zone shading -->
+        <!-- Bass Left zone - warm -->
+        <rect x="48" y="32" width="260" height="262" fill="#e74c3c" opacity=".06"/>
+        <!-- Bass Right zone - ambient -->
+        <rect x="321" y="35" width="167" height="248" fill="#e67e22" opacity=".05"/>
+        <!-- Treble zone - attack -->
+        <rect x="501" y="62" width="209" height="197" fill="#3498db" opacity=".07"/>
+
+        <!-- Strings (representative) -->
+        <g opacity=".4" stroke="#b8860b" stroke-width="1.1">
+          <line x1="48" y1="75" x2="712" y2="78"/>
+          <line x1="48" y1="110" x2="712" y2="110"/>
+          <line x1="48" y1="155" x2="712" y2="155"/>
+          <line x1="48" y1="200" x2="712" y2="200"/>
+          <line x1="48" y1="245" x2="712" y2="248"/>
+          <line x1="48" y1="278" x2="712" y2="268"/>
+        </g>
+
+        <!-- Soundholes -->
+        <ellipse cx="185" cy="165" rx="20" ry="16" fill="none" stroke="#8b6914" stroke-width="1.5" opacity=".4"/>
+        <ellipse cx="590" cy="165" rx="16" ry="13" fill="none" stroke="#8b6914" stroke-width="1.5" opacity=".4"/>
+
+        <!-- LEFT MIC position: over bass left zone, center of soundboard height, near soundhole -->
+        <!-- Left mic = reverb/ambient = body-rich, near soundhole or mid-string -->
+        <g transform="translate(170, 155)">
+          <!-- Mic body -->
+          <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#c0392b" opacity=".9"/>
+          <rect x="-3" y="-6" width="6" height="14" fill="#922b21" opacity=".9"/>
+          <!-- Capsule grill lines -->
+          <line x1="-7" y1="-30" x2="7" y2="-30" stroke="white" stroke-width="1" opacity=".6"/>
+          <line x1="-8" y1="-24" x2="8" y2="-24" stroke="white" stroke-width="1" opacity=".6"/>
+          <line x1="-7" y1="-18" x2="7" y2="-18" stroke="white" stroke-width="1" opacity=".6"/>
+          <!-- Label -->
+          <text x="0" y="24" text-anchor="middle" font-size="11" font-family="system-ui" font-weight="700" fill="#c0392b">Left Mic</text>
+          <text x="0" y="37" text-anchor="middle" font-size="10" font-family="system-ui" fill="#c0392b" opacity=".8">Reverb Loop</text>
+          <text x="0" y="49" text-anchor="middle" font-size="9" font-family="system-ui" fill="#888">Body / Warm</text>
+        </g>
+
+        <!-- RIGHT MIC position: near treble bridge, high strings, attack-focused -->
+        <g transform="translate(575, 130)">
+          <!-- Mic body -->
+          <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#2980b9" opacity=".9"/>
+          <rect x="-3" y="-6" width="6" height="14" fill="#1a5276" opacity=".9"/>
+          <line x1="-7" y1="-30" x2="7" y2="-30" stroke="white" stroke-width="1" opacity=".6"/>
+          <line x1="-8" y1="-24" x2="8" y2="-24" stroke="white" stroke-width="1" opacity=".6"/>
+          <line x1="-7" y1="-18" x2="7" y2="-18" stroke="white" stroke-width="1" opacity=".6"/>
+          <!-- Label -->
+          <text x="0" y="24" text-anchor="middle" font-size="11" font-family="system-ui" font-weight="700" fill="#2980b9">Right Mic</text>
+          <text x="0" y="37" text-anchor="middle" font-size="10" font-family="system-ui" fill="#2980b9" opacity=".8">Staccato Engine</text>
+          <text x="0" y="49" text-anchor="middle" font-size="9" font-family="system-ui" fill="#888">Attack / Bright</text>
+        </g>
+
+        <!-- Optional position markers -->
+        <!-- Alt left mic: over soundhole -->
+        <circle cx="185" cy="165" r="5" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2" opacity=".6"/>
+        <text x="185" y="210" text-anchor="middle" font-size="9" fill="#c0392b" opacity=".6">Alt: over hole</text>
+
+        <!-- Bridge labels -->
+        <text x="314" y="22" text-anchor="middle" font-size="10" fill="#7a5020" font-family="system-ui" font-weight="600">Bass Br.</text>
+        <text x="494" y="54" text-anchor="middle" font-size="10" fill="#7a5020" font-family="system-ui" font-weight="600">Treble Br.</text>
+      </svg>
+      <figcaption>Suggested dual-mic layout. Left mic (red) placed 10–15 cm above the bass-left zone near the soundhole for body and warmth. Right mic (blue) placed close to the treble bridge zone for attack transients and high harmonic content. Height 5–15 cm above strings — closer = more string thud, further = more room bloom.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Placement Logic by Channel</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Pd path</th>
+          <th>Target tone</th>
+          <th>Recommended position</th>
+          <th>Harmonic rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="mic-zone mic-left"></span><strong>Left</strong></td>
+          <td><code>left_reverb_loop~</code></td>
+          <td>Warm, sustain-rich, fundamental-heavy</td>
+          <td>Bass-left zone, ~1/3–1/2 string length from left rail; 10–15 cm height; over or near soundhole</td>
+          <td>Mid-string position is antinode of fundamental and 2nd harmonic, node of 3rd — reduces metallic buzz, increases body. Soundhole couples to air column resonance.</td>
+        </tr>
+        <tr>
+          <td><span class="mic-zone mic-right"></span><strong>Right</strong></td>
+          <td><code>right_staccato~</code></td>
+          <td>Bright, attack-rich, transient-clear</td>
+          <td>Treble zone, ~3–8 cm from treble bridge; 5–10 cm height; angled toward treble courses</td>
+          <td>Near-bridge position captures all harmonics equally (every harmonic has an antinode at the termination). Short distance reduces reverb pickup. Hammer attack is loudest and sharpest here.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Practical Considerations</h3>
+  <div class="callout callout-green">
+    <strong>Isolation between mics:</strong>
+    <p>Because the staccato engine samples random snippets of the buffer, bleed from the left mic into the right channel creates unpredictable timbral variation — which can be desirable. If you want more separation: (a) angle mics away from each other, (b) use hypercardioid pattern aimed at the respective zone, (c) tighten <code>hap_snip_hold_ms</code> to &lt;50 ms so transient bleed decays before the reverb tail becomes significant.</p>
+  </div>
+
+  <div class="callout callout-amber">
+    <strong>Height affects frequency balance:</strong>
+    <p>Doubling the mic-to-string distance roughly halves the level of high-frequency string noise and hammer thud while leaving room tone relatively constant. For the reverb channel, 15–25 cm gives a more diffuse, spacious capture. For the staccato channel, 5–8 cm gives the sharpest transients with minimal room pre-delay.</p>
+  </div>
+
+  <h3>Alternative Configurations</h3>
+  <ul style="margin:14px 0 0 24px; max-width:660px; line-height:2;">
+    <li><strong>Crossed XY over center:</strong> Both mics at 90°, centered over the gap between bridges. Equal timbral capture; phase coherent; less spectral difference between channels but excellent stereo image in the reverb loop.</li>
+    <li><strong>ORTF over bass-right zone:</strong> 17 cm spacing, 110° angle. The bass-right zone sits between the bridges — a harmonic sweet spot where both the bass (left side) and mid-treble (right side) strings contribute. Good for room-filling reverb capture.</li>
+    <li><strong>Contact + air:</strong> One piezo contact transducer under the soundboard (feeds staccato for maximum attack definition) + one small-diaphragm condenser 20 cm above center (feeds reverb for airy room bloom).</li>
+  </ul>
+</section>
+
+<!-- 4. 12/11 TUNING -->
+<section id="tuning-12">
+  <h2><span class="section-num">4</span>12/11 Tuning Map (D major, standard)</h2>
+  <p>The 12/11 is a compact entry-level instrument with 12 treble courses and 11 bass courses. Range typically spans D3–D6. All notes are diatonic in D major unless marked with ♯/♭ for chromatic additions.</p>
+
+  <div class="callout callout-blue">
+    <strong>How to read the table:</strong> Each row is one course (string pair). Bass Left = left side of bass bridge (lower pitch); Bass Right = right side of bass bridge (a just P5 above); Treble = right side of treble bridge (treble bank). Some courses exist only on one bank. Course 1 is the lowest-pitched.
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th class="col-header-bass-l">Bass Left</th>
+          <th class="col-header-bass-r">Bass Right</th>
+          <th class="col-header-treble">Treble</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="td-note td-bass-l">D3</td><td class="td-note td-bass-r">A3</td><td>—</td><td>Lowest bass</td></tr>
+        <tr><td>2</td><td class="td-note td-bass-l">G3</td><td class="td-note td-bass-r">D4</td><td class="td-note td-treble">D4</td><td></td></tr>
+        <tr><td>3</td><td class="td-note td-bass-l">A3</td><td class="td-note td-bass-r">E4</td><td class="td-note td-treble">E4</td><td></td></tr>
+        <tr><td>4</td><td class="td-note td-bass-l">D4</td><td class="td-note td-bass-r">A4</td><td class="td-note td-treble">F♯4</td><td>Cross-over zone</td></tr>
+        <tr><td>5</td><td class="td-note td-bass-l">E4</td><td class="td-note td-bass-r">B4</td><td class="td-note td-treble">G4</td><td></td></tr>
+        <tr><td>6</td><td class="td-note td-bass-l">G4</td><td class="td-note td-bass-r">D5</td><td class="td-note td-treble">A4</td><td></td></tr>
+        <tr><td>7</td><td class="td-note td-bass-l">A4</td><td class="td-note td-bass-r">E5</td><td class="td-note td-treble">B4</td><td></td></tr>
+        <tr><td>8</td><td class="td-note td-bass-l">D5</td><td class="td-note td-bass-r">A5</td><td class="td-note td-treble">C♯5</td><td>Chromatic 7th</td></tr>
+        <tr><td>9</td><td class="td-note td-bass-l">E5</td><td class="td-note td-bass-r">B5</td><td class="td-note td-treble">D5</td><td></td></tr>
+        <tr><td>10</td><td class="td-note td-bass-l">G5</td><td class="td-note td-bass-r">D6</td><td class="td-note td-treble">E5</td><td></td></tr>
+        <tr><td>11</td><td class="td-note td-bass-l">A5</td><td class="td-note td-bass-r">E6</td><td class="td-note td-treble">F♯5</td><td>Upper bass</td></tr>
+        <tr><td>12</td><td>—</td><td>—</td><td class="td-note td-treble">A5</td><td>Treble only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Range: D3–E6 (bass), D4–A5 (treble) · D major diatonic · C♯ available as leading tone</p>
+</section>
+
+<!-- 5. 14/13 TUNING -->
+<section id="tuning-14">
+  <h2><span class="section-num">5</span>14/13 Tuning Map (D major, standard)</h2>
+  <p>The 14/13 adds two more courses over the 12/11, extending the bass register down to A2 and the treble up to B5. Common intermediate instrument.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th class="col-header-bass-l">Bass Left</th>
+          <th class="col-header-bass-r">Bass Right</th>
+          <th class="col-header-treble">Treble</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="td-note td-bass-l">A2</td><td class="td-note td-bass-r">E3</td><td>—</td><td>Sub-bass extension</td></tr>
+        <tr><td>2</td><td class="td-note td-bass-l">D3</td><td class="td-note td-bass-r">A3</td><td>—</td><td></td></tr>
+        <tr><td>3</td><td class="td-note td-bass-l">G3</td><td class="td-note td-bass-r">D4</td><td class="td-note td-treble">D4</td><td>Treble begins</td></tr>
+        <tr><td>4</td><td class="td-note td-bass-l">A3</td><td class="td-note td-bass-r">E4</td><td class="td-note td-treble">E4</td><td></td></tr>
+        <tr><td>5</td><td class="td-note td-bass-l">D4</td><td class="td-note td-bass-r">A4</td><td class="td-note td-treble">F♯4</td><td></td></tr>
+        <tr><td>6</td><td class="td-note td-bass-l">E4</td><td class="td-note td-bass-r">B4</td><td class="td-note td-treble">G4</td><td></td></tr>
+        <tr><td>7</td><td class="td-note td-bass-l">G4</td><td class="td-note td-bass-r">D5</td><td class="td-note td-treble">A4</td><td>Cross-over zone</td></tr>
+        <tr><td>8</td><td class="td-note td-bass-l">A4</td><td class="td-note td-bass-r">E5</td><td class="td-note td-treble">B4</td><td></td></tr>
+        <tr><td>9</td><td class="td-note td-bass-l">D5</td><td class="td-note td-bass-r">A5</td><td class="td-note td-treble">C♯5</td><td></td></tr>
+        <tr><td>10</td><td class="td-note td-bass-l">E5</td><td class="td-note td-bass-r">B5</td><td class="td-note td-treble">D5</td><td></td></tr>
+        <tr><td>11</td><td class="td-note td-bass-l">G5</td><td class="td-note td-bass-r">D6</td><td class="td-note td-treble">E5</td><td></td></tr>
+        <tr><td>12</td><td class="td-note td-bass-l">A5</td><td class="td-note td-bass-r">E6</td><td class="td-note td-treble">F♯5</td><td></td></tr>
+        <tr><td>13</td><td>—</td><td>—</td><td class="td-note td-treble">A5</td><td></td></tr>
+        <tr><td>14</td><td>—</td><td>—</td><td class="td-note td-treble">B5</td><td>Upper treble</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Range: A2–E6 (bass), D4–B5 (treble) · D major diatonic · Sub-bass A2 available for pedal tones</p>
+</section>
+
+<!-- 6. 15/14 TUNING -->
+<section id="tuning-15">
+  <h2><span class="section-num">6</span>15/14 Tuning Map (D major, standard)</h2>
+  <p>The 15/14 is the most common instrument size. Full D-major diatonic coverage across three octaves plus chromatic leading tones. Many builders add one or two sharped courses (often F♯/C♯) for scale completion.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th class="col-header-bass-l">Bass Left</th>
+          <th class="col-header-bass-r">Bass Right</th>
+          <th class="col-header-treble">Treble</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="td-note td-bass-l">G2</td><td class="td-note td-bass-r">D3</td><td>—</td><td>Deep bass root</td></tr>
+        <tr><td>2</td><td class="td-note td-bass-l">A2</td><td class="td-note td-bass-r">E3</td><td>—</td><td></td></tr>
+        <tr><td>3</td><td class="td-note td-bass-l">D3</td><td class="td-note td-bass-r">A3</td><td>—</td><td></td></tr>
+        <tr><td>4</td><td class="td-note td-bass-l">E3</td><td class="td-note td-bass-r">B3</td><td>—</td><td></td></tr>
+        <tr><td>5</td><td class="td-note td-bass-l">G3</td><td class="td-note td-bass-r">D4</td><td class="td-note td-treble">D4</td><td>Treble begins</td></tr>
+        <tr><td>6</td><td class="td-note td-bass-l">A3</td><td class="td-note td-bass-r">E4</td><td class="td-note td-treble">E4</td><td></td></tr>
+        <tr><td>7</td><td class="td-note td-bass-l">D4</td><td class="td-note td-bass-r">A4</td><td class="td-note td-treble">F♯4</td><td>Cross-over zone</td></tr>
+        <tr><td>8</td><td class="td-note td-bass-l">E4</td><td class="td-note td-bass-r">B4</td><td class="td-note td-treble">G4</td><td></td></tr>
+        <tr><td>9</td><td class="td-note td-bass-l">G4</td><td class="td-note td-bass-r">D5</td><td class="td-note td-treble">A4</td><td></td></tr>
+        <tr><td>10</td><td class="td-note td-bass-l">A4</td><td class="td-note td-bass-r">E5</td><td class="td-note td-treble">B4</td><td></td></tr>
+        <tr><td>11</td><td class="td-note td-bass-l">D5</td><td class="td-note td-bass-r">A5</td><td class="td-note td-treble">C♯5</td><td>Chromatic 7th</td></tr>
+        <tr><td>12</td><td class="td-note td-bass-l">E5</td><td class="td-note td-bass-r">B5</td><td class="td-note td-treble">D5</td><td></td></tr>
+        <tr><td>13</td><td class="td-note td-bass-l">G5</td><td class="td-note td-bass-r">D6</td><td class="td-note td-treble">E5</td><td></td></tr>
+        <tr><td>14</td><td class="td-note td-bass-l">A5</td><td class="td-note td-bass-r">E6</td><td class="td-note td-treble">F♯5</td><td></td></tr>
+        <tr><td>15</td><td>—</td><td>—</td><td class="td-note td-treble">A5</td><td>Treble top</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Range: G2–E6 (bass), D4–A5 (treble) · D major, all 7 scale degrees · C♯ as chromatic 7th</p>
+</section>
+
+<!-- 7. 16/15 TUNING -->
+<section id="tuning-16">
+  <h2><span class="section-num">7</span>16/15 Tuning Map (D major, extended)</h2>
+  <p>The 16/15 extends the treble bank by one course and the bass bank by one, often adding the low F♯2 on the bass and high B5 or C♯6 on the treble. Preferred by players who need the upper octave melody range without going to a full 17/16.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th class="col-header-bass-l">Bass Left</th>
+          <th class="col-header-bass-r">Bass Right</th>
+          <th class="col-header-treble">Treble</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="td-note td-bass-l">F♯2</td><td class="td-note td-bass-r">C♯3</td><td>—</td><td>Sub-bass extension</td></tr>
+        <tr><td>2</td><td class="td-note td-bass-l">G2</td><td class="td-note td-bass-r">D3</td><td>—</td><td></td></tr>
+        <tr><td>3</td><td class="td-note td-bass-l">A2</td><td class="td-note td-bass-r">E3</td><td>—</td><td></td></tr>
+        <tr><td>4</td><td class="td-note td-bass-l">D3</td><td class="td-note td-bass-r">A3</td><td>—</td><td></td></tr>
+        <tr><td>5</td><td class="td-note td-bass-l">E3</td><td class="td-note td-bass-r">B3</td><td>—</td><td></td></tr>
+        <tr><td>6</td><td class="td-note td-bass-l">G3</td><td class="td-note td-bass-r">D4</td><td class="td-note td-treble">D4</td><td>Treble begins</td></tr>
+        <tr><td>7</td><td class="td-note td-bass-l">A3</td><td class="td-note td-bass-r">E4</td><td class="td-note td-treble">E4</td><td></td></tr>
+        <tr><td>8</td><td class="td-note td-bass-l">D4</td><td class="td-note td-bass-r">A4</td><td class="td-note td-treble">F♯4</td><td>Cross-over</td></tr>
+        <tr><td>9</td><td class="td-note td-bass-l">E4</td><td class="td-note td-bass-r">B4</td><td class="td-note td-treble">G4</td><td></td></tr>
+        <tr><td>10</td><td class="td-note td-bass-l">G4</td><td class="td-note td-bass-r">D5</td><td class="td-note td-treble">A4</td><td></td></tr>
+        <tr><td>11</td><td class="td-note td-bass-l">A4</td><td class="td-note td-bass-r">E5</td><td class="td-note td-treble">B4</td><td></td></tr>
+        <tr><td>12</td><td class="td-note td-bass-l">D5</td><td class="td-note td-bass-r">A5</td><td class="td-note td-treble">C♯5</td><td></td></tr>
+        <tr><td>13</td><td class="td-note td-bass-l">E5</td><td class="td-note td-bass-r">B5</td><td class="td-note td-treble">D5</td><td></td></tr>
+        <tr><td>14</td><td class="td-note td-bass-l">G5</td><td class="td-note td-bass-r">D6</td><td class="td-note td-treble">E5</td><td></td></tr>
+        <tr><td>15</td><td class="td-note td-bass-l">A5</td><td class="td-note td-bass-r">E6</td><td class="td-note td-treble">F♯5</td><td></td></tr>
+        <tr><td>16</td><td>—</td><td>—</td><td class="td-note td-treble">A5</td><td></td></tr>
+        <tr><td>+</td><td>—</td><td>—</td><td class="td-note td-treble">B5</td><td>Optional extra course</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Range: F♯2–E6 (bass), D4–B5 (treble) · D major + chromatic C♯, F♯ in sub-bass · Full 3.5-octave treble range</p>
+</section>
+
+<!-- 8. ALTERNATIVE TUNINGS -->
+<section id="alt-tunings">
+  <h2><span class="section-num">8</span>Alternative Tunings</h2>
+  <p>The bass bridge's fixed 2:3 ratio means any retuning must preserve the fifth relationship across the bass bridge — the left side will always be a fifth below the right side of each course. Alternative tunings therefore shift the entire tonal center or alter the diatonic framework while keeping that interval relationship intact.</p>
+
+  <div class="alt-tuning-grid">
+
+    <div class="alt-card">
+      <h4>G Major (G/D Tuning)</h4>
+      <div class="alt-subtitle">Common folk / Celtic alternative · brightest position</div>
+      <div class="interval-row"><span class="interval-label">Bass root →</span><span class="interval-val">G2 / D3</span></div>
+      <div class="interval-row"><span class="interval-label">Diatonic scale</span><span class="interval-val">G A B C D E F♯</span></div>
+      <div class="interval-row"><span class="interval-label">Shift from D</span><span class="interval-val">All courses up P5</span></div>
+      <div class="interval-row"><span class="interval-label">Treble top</span><span class="interval-val">D6 / E6</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Bright, open, modal-friendly</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>A Dorian (A/E Tuning)</h4>
+      <div class="alt-subtitle">Modal folk / drone music · neutral third</div>
+      <div class="interval-row"><span class="interval-label">Bass root →</span><span class="interval-val">A2 / E3</span></div>
+      <div class="interval-row"><span class="interval-label">Diatonic scale</span><span class="interval-val">A B C D E F♯ G</span></div>
+      <div class="interval-row"><span class="interval-label">Mode</span><span class="interval-val">Dorian (m3, M6)</span></div>
+      <div class="interval-row"><span class="interval-label">Chromatics needed</span><span class="interval-val">C♮, G♮ (retune F♯/C♯)</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Dark/bright tension, drone-friendly</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>D Mixolydian</h4>
+      <div class="alt-subtitle">Flatted 7th · Appalachian / Irish feel</div>
+      <div class="interval-row"><span class="interval-label">Bass root →</span><span class="interval-val">D3 / A3</span></div>
+      <div class="interval-row"><span class="interval-label">Diatonic scale</span><span class="interval-val">D E F♯ G A B C♮</span></div>
+      <div class="interval-row"><span class="interval-label">Change from D maj</span><span class="interval-val">C♯ courses → C♮</span></div>
+      <div class="interval-row"><span class="interval-label">Courses affected</span><span class="interval-val">Treble 8, Bass R 12</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Unresolved, driving, folky</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>D Aeolian (Natural Minor)</h4>
+      <div class="alt-subtitle">Dark, cinematic · same strings, lower tension</div>
+      <div class="interval-row"><span class="interval-label">Bass root →</span><span class="interval-val">D3 / A3</span></div>
+      <div class="interval-row"><span class="interval-label">Diatonic scale</span><span class="interval-val">D E F G A B♭ C</span></div>
+      <div class="interval-row"><span class="interval-label">Changes from D maj</span><span class="interval-val">F♯→F♮, C♯→C♮, B→B♭</span></div>
+      <div class="interval-row"><span class="interval-label">Courses affected</span><span class="interval-val">Multiple; retune 3–4 courses</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Dark, meditative, cinematic</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>Chromatic / Two-Bridge Offset</h4>
+      <div class="alt-subtitle">Experimental · fills semitone gaps</div>
+      <div class="interval-row"><span class="interval-label">Method</span><span class="interval-val">Second treble bridge at ½ L</span></div>
+      <div class="interval-row"><span class="interval-label">Effect</span><span class="interval-val">Extra octave node; adds m2</span></div>
+      <div class="interval-row"><span class="interval-label">Fills</span><span class="interval-val">C♮, F♮, B♭, E♭ courses</span></div>
+      <div class="interval-row"><span class="interval-label">Used in</span><span class="interval-val">Contemporary / art music</span></div>
+      <div class="interval-row"><span class="interval-label">Tradeoff</span><span class="interval-val">Layout complexity, string crossing</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>Just Intonation (5-limit)</h4>
+      <div class="alt-subtitle">Pure intervals · no equal temperament</div>
+      <div class="interval-row"><span class="interval-label">M3 above root</span><span class="interval-val">386¢ (not 400¢)</span></div>
+      <div class="interval-row"><span class="interval-label">P5 (bridge)</span><span class="interval-val">702¢ (already just!)</span></div>
+      <div class="interval-row"><span class="interval-label">M6 above root</span><span class="interval-val">884¢ (not 900¢)</span></div>
+      <div class="interval-row"><span class="interval-label">Implementation</span><span class="interval-val">Tune M3 / M6 strings 14–16¢ low vs. ET</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Richer chords, less beating, key-locked</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>Overtone / Harmonic Series</h4>
+      <div class="alt-subtitle">Experimental · aligns strings to harmonic spectrum</div>
+      <div class="interval-row"><span class="interval-label">Fundamental</span><span class="interval-val">D2 (reference)</span></div>
+      <div class="interval-row"><span class="interval-label">Course 1</span><span class="interval-val">D3 (2nd partial)</span></div>
+      <div class="interval-row"><span class="interval-label">Course 2</span><span class="interval-val">A3 (3rd partial)</span></div>
+      <div class="interval-row"><span class="interval-label">Course 3</span><span class="interval-val">D4 (4th partial)</span></div>
+      <div class="interval-row"><span class="interval-label">Course 4</span><span class="interval-val">F♯4 −14¢ (5th partial)</span></div>
+      <div class="interval-row"><span class="interval-label">Course 5</span><span class="interval-val">A4 (6th partial)</span></div>
+      <div class="interval-row"><span class="interval-label">Course 6</span><span class="interval-val">C4 −31¢ (7th partial)</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Resonates with any D fundamental drone</span></div>
+    </div>
+
+    <div class="alt-card">
+      <h4>Quartal / Stack-of-Fourths</h4>
+      <div class="alt-subtitle">Jazz / contemporary · symmetric, ambiguous</div>
+      <div class="interval-row"><span class="interval-label">Interval between courses</span><span class="interval-val">P4 (498¢) each step</span></div>
+      <div class="interval-row"><span class="interval-label">Bass bottom</span><span class="interval-val">D3</span></div>
+      <div class="interval-row"><span class="interval-label">Bass courses</span><span class="interval-val">D3 G3 C4 F4 B♭4 E♭5…</span></div>
+      <div class="interval-row"><span class="interval-label">Bridge fifth</span><span class="interval-val">Still P5 above each left</span></div>
+      <div class="interval-row"><span class="interval-label">Character</span><span class="interval-val">Modal ambiguity, Bartókian</span></div>
+    </div>
+
+  </div>
+
+  <div class="callout callout-amber">
+    <strong>Retuning constraints:</strong>
+    <p>The bass bridge ratio is fixed by the instrument's geometry — you cannot change the fifth relationship across the bass bridge without physically moving the bridge. Alternative tunings therefore operate by shifting the absolute pitch of all courses while the bridge continues to produce the same 3:2 frequency ratio. This limits chromatic access: you get the diatonic notes of your chosen key plus the fifth-above versions of each, but semitones outside the key require additional courses or partial retuning.</p>
+  </div>
+</section>
+
+<!-- 9. PD NOTES -->
+<section id="pd-notes">
+  <h2><span class="section-num">9</span>Pure Data / Plugdata Integration Notes</h2>
+
+  <p>Specific observations for the dual-microphone patch (<code>patches/main.pd</code>) when using a hammer dulcimer as the primary instrument.</p>
+
+  <h3>Left channel (reverb loop) — dulcimer considerations</h3>
+  <ul style="margin:10px 0 0 24px; line-height:2; max-width:660px;">
+    <li>The Schroeder comb filters (29.7, 37.1, 41.1, 43.7 ms) produce modal resonances around 34, 27, 24, 23 Hz respectively. These rarely conflict with dulcimer fundamentals (lowest ~D3 = 147 Hz) but can create low-frequency mud if the mic picks up soundboard tap tones from hammer impact. Try <code>hap_reverb_damp</code> around 0.6–0.7 to roll off LF buildup.</li>
+    <li>The dulcimer's natural decay is 3–8 seconds per string. Setting <code>hap_loop_len_s</code> to match one or two note cycles (e.g. 4 s for slow playing, 8 s for faster phrases) aligns the looper's hold with the instrument's natural sustain.</li>
+    <li>Harmonic node placement for the left mic (body/warm zone, 1/3–1/2 string): this position attenuates the 3rd harmonic slightly, making the reverb tail less metallic — a good match for a long diffuse reverb.</li>
+  </ul>
+
+  <h3>Right channel (staccato snippets) — dulcimer considerations</h3>
+  <ul style="margin:10px 0 0 24px; line-height:2; max-width:660px;">
+    <li>Hammer dulcimer attack is fast (~5–15 ms rise time). Set <code>hap_snip_hold_ms</code> to 30–80 ms to capture the attack transient and first decay without bleeding into sustain. Values above 150 ms will include audible pitch content, which may or may not be desired.</li>
+    <li>The staccato engine samples <em>random lookback positions</em> 100–2999 ms into the buffer. On dulcimer this means snippets can include anything from hammer strike to mid-sustain. For more rhythmically consistent results, set <code>hap_subdiv</code> to 6 (16th notes) to make the triggering denser than typical playing, capturing fresh attack material each trigger.</li>
+    <li>Near-bridge mic placement for the right channel gives more hammer thud (high LF transient) and string snap. If the staccato engine sounds too percussive/unpitched, move the right mic 5–10 cm toward center to add more pitch content to the snippet buffer.</li>
+  </ul>
+
+  <h3>Tuning and pitch detection</h3>
+  <p>If extending the patch with <code>[sigmund~]</code> or <code>[fiddle~]</code> for pitch tracking: the dulcimer's near-just intonation (bridge P5 is already a pure 3:2) means pitch detection is generally clean. However, courses struck simultaneously produce strong beating at 2–4 Hz (doubled strings slightly mistuned for chorusing effect) which can confuse tracking. Use a slow attack (50+ ms window) in the tracking object.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+// Harmonic node visualizer
+let activeHarmBtn = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const controls = document.getElementById('harmonic-controls');
+  controls.addEventListener('click', e => {
+    const btn = e.target.closest('.harm-btn');
+    if (!btn) return;
+    controls.querySelectorAll('.harm-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showHarmonic(parseInt(btn.dataset.n, 10));
+  });
+  showHarmonic(2);
+
+  // Sidebar active link tracking
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+});
+
+const harmData = {
+  2: { label: "2nd Harmonic — Octave (2:1)", interval: "Nodes: 1/2 · Antinodes: 1/4, 3/4", caption: "2nd harmonic: one node at the midpoint. A mic at the string's center hears no octave harmonic. A mic at ¼ or ¾ captures it maximally." },
+  3: { label: "3rd Harmonic — Octave + P5 (3:1)", interval: "Nodes: 1/3, 2/3 · Antinodes: 1/6, 1/2, 5/6", caption: "3rd harmonic nodes at ⅓ and ⅔. The bass bridge sits near the ⅔ point — it is structurally a node of the 3rd partial, which is why the right side of the bridge sounds a pure fifth." },
+  4: { label: "4th Harmonic — Two Octaves (4:1)", interval: "Nodes: 1/4, 1/2, 3/4 · Antinodes: 1/8, 3/8, 5/8, 7/8", caption: "4th harmonic: three nodes, four antinodes. The midpoint is shared with the 2nd harmonic node — placing a mic there suppresses both the octave and two-octave partials." },
+  5: { label: "5th Harmonic — 2 oct + M3 (5:1, −14¢)", interval: "Nodes: 1/5, 2/5, 3/5, 4/5 · Antinodes: 1/10, 3/10, 1/2, 7/10, 9/10", caption: "5th harmonic, 14 cents flat of equal temperament major third above two octaves. Nodes at every fifth of string length." },
+  6: { label: "6th Harmonic — 2 oct + P5 (6:1)", interval: "Nodes: 1/6, 1/3, 1/2, 2/3, 5/6 · Antinodes: 1/12, 1/4, 5/12, 7/12, 3/4, 11/12", caption: "6th harmonic nodes include all 2nd and 3rd harmonic node positions. Rich suppression at midpoint and third-points." },
+  7: { label: "7th Harmonic — Harmonic 7th (7:1, −31¢)", interval: "Nodes: 1/7, 2/7, 3/7, 4/7, 5/7, 6/7 · Antinodes: 1/14 … 13/14 (odd sevenths)", caption: "7th harmonic, 31 cents flat of equal temperament minor seventh above two octaves. Dense node pattern at every 1/7 of string length." },
+  8: { label: "8th Harmonic — Three Octaves (8:1)", interval: "Nodes: 1/8, 1/4, 3/8, 1/2, 5/8, 3/4, 7/8 · Antinodes: every odd 16th", caption: "8th harmonic: seven nodes. Includes all lower even-harmonic node positions. Dense pattern near bridge and nut." }
+};
+
+function getNodes(n) {
+  const nodes = [], antinodes = [];
+  for (let i = 1; i < n; i++) nodes.push(i/n);
+  for (let i = 1; i <= n; i += 2) antinodes.push((i/2)/n); // wrong formula
+  // correct antinodes: halfway between consecutive nodes + endpoints
+  antinodes.length = 0;
+  const allPoints = [0, ...nodes, 1];
+  for (let i = 0; i < allPoints.length - 1; i++) {
+    antinodes.push((allPoints[i] + allPoints[i+1]) / 2);
+  }
+  return { nodes, antinodes };
+}
+
+function showHarmonic(n) {
+  const svg = document.getElementById('node-svg');
+  const W = 640, xOff = 40, yMid = 90, amp = 30;
+  const { nodes, antinodes } = getNodes(n);
+
+  // Update labels
+  const d = harmData[n];
+  document.getElementById('harm-label').textContent = d.label;
+  document.getElementById('harm-interval').textContent = d.interval;
+  document.getElementById('node-caption').textContent = d.caption;
+
+  // Draw wave
+  let path = `M ${xOff},${yMid}`;
+  const steps = 200;
+  for (let i = 0; i <= steps; i++) {
+    const x = (i / steps);
+    const y = Math.sin(n * Math.PI * x) * amp;
+    path += ` L ${xOff + x * W},${yMid - y}`;
+  }
+  document.getElementById('wave-path').setAttribute('d', path);
+
+  // Draw node dots
+  const dotsG = document.getElementById('node-dots');
+  dotsG.innerHTML = '';
+
+  nodes.forEach(pos => {
+    const x = xOff + pos * W;
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', yMid);
+    circle.setAttribute('r', 7);
+    circle.setAttribute('fill', '#e74c3c');
+    circle.setAttribute('stroke', 'white');
+    circle.setAttribute('stroke-width', 2);
+    dotsG.appendChild(circle);
+  });
+
+  antinodes.forEach(pos => {
+    const x = xOff + pos * W;
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', yMid);
+    circle.setAttribute('r', 5);
+    circle.setAttribute('fill', '#27ae60');
+    circle.setAttribute('stroke', 'white');
+    circle.setAttribute('stroke-width', 1.5);
+    dotsG.appendChild(circle);
+  });
+
+  // Labels
+  const labG = document.getElementById('node-labels');
+  labG.innerHTML = '';
+
+  // Node labels
+  nodes.forEach((pos, i) => {
+    const x = xOff + pos * W;
+    const denom = n;
+    const num = i + 1;
+    const g = gcd(num, denom);
+    const frac = `${num/g}/${denom/g}`;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x);
+    t.setAttribute('y', yMid + 22);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-size', 9);
+    t.setAttribute('fill', '#e74c3c');
+    t.setAttribute('font-family', 'system-ui');
+    t.textContent = frac;
+    labG.appendChild(t);
+  });
+
+  // Antinode labels at top
+  // Legend
+  let legG = document.getElementById('x-ticks');
+  if (!legG) {
+    legG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legG.id = 'x-ticks';
+    svg.appendChild(legG);
+  }
+  legG.innerHTML = `
+    <circle cx="60" cy="155" r="6" fill="#e74c3c" stroke="white" stroke-width="1.5"/>
+    <text x="72" y="159" font-size="11" fill="#e74c3c" font-family="system-ui">Node (zero displacement)</text>
+    <circle cx="280" cy="155" r="5" fill="#27ae60" stroke="white" stroke-width="1.5"/>
+    <text x="291" y="159" font-size="11" fill="#27ae60" font-family="system-ui">Antinode (max displacement)</text>
+  `;
+}
+
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+</script>
+
+</body>
+</html>
